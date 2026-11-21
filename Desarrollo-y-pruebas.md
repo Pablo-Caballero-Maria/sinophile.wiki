@@ -13,18 +13,20 @@ npm run dev                  # http://localhost:3000
 | Orden | Qué hace |
 | --- | --- |
 | `npm run dev` | servidor de desarrollo (antes ejecuta `prepare-data`) |
+| `npm run check` | tipos, lint, formato y tests: lo que comprueba la CI salvo el build |
 | `npm test` | tests con Vitest |
 | `npm run test:coverage` | tests con cobertura (`coverage/`, informe HTML incluido) |
 | `npm run test:e2e` | tests de extremo a extremo con Playwright (antes, `npm run build`) |
 | `npm run lint` | ESLint con las reglas de Next.js |
 | `npm run typecheck` | TypeScript |
+| `npm run format` | Prettier, 110 columnas y las clases de Tailwind ordenadas (`format:check` solo comprueba; `data/` queda fuera) |
 | `npm run validate` | valida todas las carpetas de `data/` |
 | `npm run build` · `npm start` | build de producción y servidor |
 | `npm run dictionary` · `npm run hsk` | regeneran `data/cedict.json` y `data/hsk1.json` |
 
 ## Tests
 
-**115 tests** en 12 ficheros, junto al código que prueban:
+**118 tests** en 13 ficheros, junto al código que prueban:
 
 | Fichero | Qué prueba |
 | --- | --- |
@@ -37,9 +39,11 @@ npm run dev                  # http://localhost:3000
 | `src/server/api.test.ts` | **la API de cuentas contra un MongoDB en memoria** (mongodb-memory-server) |
 | `src/lib/drawing.test.ts` | trazos a SVG, nota de la escritura y búsqueda en el diccionario |
 | `src/lib/hsk.test.ts` · `speech.test.ts` · `silent-audio.test.ts` · `tone-colors.test.ts` | HSK 1, puntuación de la pronunciación, sonidos y modo silencioso, colores por tono |
+| `src/components/UI.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): el control segmentado, el interruptor y la casilla del modo silencioso |
 
 La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api` y `scripts`; las
-páginas y los componentes de React no tienen tests unitarios.
+páginas y los componentes de React quedan fuera. Los tests se ejecutan en Node; los de componentes piden jsdom con
+`// @vitest-environment jsdom` (`vitest.setup.ts` carga los *matchers* de jest-dom y limpia la página tras cada test).
 
 ## Tests de extremo a extremo
 
@@ -65,14 +69,14 @@ npm run test:e2e                    # o PW_EXECUTABLE_PATH=/ruta/a/chrome npm ru
 
 ```mermaid
 flowchart LR
-    P(["push / PR"]) --> Q["Datos, lint y tipos"]
+    P(["push / PR"]) --> Q["Datos, lint, formato y tipos"]
     P --> T["Tests y cobertura"]
     P --> B["Build y Playwright<br/>servicio mongo:8"]
     P --> C["CodeQL"]
     Q & T & B --> I["Insignia de cobertura<br/>rama badges"]
 ```
 
-- [`ci.yml`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/.github/workflows/ci.yml) valida `data/`, pasa ESLint y TypeScript, ejecuta los tests con cobertura
+- [`ci.yml`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/.github/workflows/ci.yml) valida `data/`, pasa ESLint, Prettier y TypeScript, ejecuta los tests con cobertura
   (resumen en la página de cada ejecución y el informe como artefacto), hace el build y ejecuta los tests de
   Playwright contra un servicio `mongo:8`. En `main` publica la insignia
   del README en la rama `badges`, que Vercel no despliega.

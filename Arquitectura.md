@@ -24,7 +24,7 @@ flowchart TB
 | Capa | Dónde | Qué hace |
 | --- | --- | --- |
 | Páginas | `src/app/*/page.tsx` | inicio, lección, practicar, sesión, diccionario, palabra, progreso, ajustes y cuenta |
-| Componentes | `src/components/` | presentan la lógica: ejercicios, sesión, hanzi, lienzo de dibujo |
+| Componentes | `src/components/` | presentan la lógica: ejercicios, sesión, hanzi, lienzo de dibujo (un fichero por componente, en PascalCase: `UI.tsx`, `Hanzi.tsx`…) |
 | Lógica | `src/lib/` | TypeScript sin React: repetición espaciada, pinyin, corrección, sesiones, progreso, voz, diccionario |
 | Servidor | `src/server/` | MongoDB, contraseñas y sesiones, operaciones de cuenta |
 | API | `src/app/api/` | rutas HTTP que usan `src/server` |
@@ -39,10 +39,11 @@ flowchart TB
   *Ajustes → Estado de los datos*; un JSON inválido hace fallar el build y Vercel mantiene la versión anterior.
 - **Funciones junto a la base de datos**: `vercel.json` fija la región `cdg1` (París), cerca del clúster de Atlas
   (GCP europe-west1).
-- **La lógica, sin React**: se prueba con Vitest sin navegador; el conjunto, con Playwright contra el build.
+- **La lógica, sin React**: se prueba con Vitest sin navegador; los componentes, con Testing Library en jsdom; el
+  conjunto, con Playwright contra el build.
 - **Telemetría sin cookies**: Vercel Web Analytics (visitas) y Speed Insights (Core Web Vitals de visitas
   reales) se incluyen solo en el build que hace Vercel (`VERCEL=1`, ver
-  [`vercel-telemetry.tsx`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/components/vercel-telemetry.tsx)),
+  [`VercelTelemetry.tsx`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/components/VercelTelemetry.tsx)),
   así que ni el desarrollo local ni la CI cargan sus scripts.
 
 ## Despliegue
