@@ -15,6 +15,7 @@ npm run dev                  # http://localhost:3000
 | `npm run dev` | servidor de desarrollo (antes ejecuta `prepare-data`) |
 | `npm test` | tests con Vitest |
 | `npm run test:coverage` | tests con cobertura (`coverage/`, informe HTML incluido) |
+| `npm run test:e2e` | tests de extremo a extremo con Playwright (antes, `npm run build`) |
 | `npm run lint` | ESLint con las reglas de Next.js |
 | `npm run typecheck` | TypeScript |
 | `npm run validate` | valida todas las carpetas de `data/` |
@@ -40,19 +41,40 @@ npm run dev                  # http://localhost:3000
 La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api` y `scripts`; las
 páginas y los componentes de React no tienen tests unitarios.
 
+## Tests de extremo a extremo
+
+**14 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
+build de producción servido con `next start`, con la API real y MongoDB (`mongodb://127.0.0.1:27017` y la base de
+datos `sinophile_e2e`, o `MONGODB_URI` y `MONGODB_DB`). Cualquier error en la consola del navegador hace fallar el
+test.
+
+| Fichero | Qué recorre |
+| --- | --- |
+| `inicio.spec.ts` | el inicio como invitado, el resumen del HSK 1 y la navegación |
+| `practicar.spec.ts` | que **cada lección de `data/`** tenga su página con todas sus palabras, el principio de una lección, el modo silencioso y la configuración del examen |
+| `diccionario.spec.ts` | búsqueda por español, por pinyin sin tonos y en CC-CEDICT, la ficha de palabra y el traductor |
+| `cuenta.spec.ts` | crear una cuenta, cerrar sesión y volver a entrar, una contraseña incorrecta y que los ajustes se guarden |
+
+```bash
+npm run build
+npx playwright install chromium     # la primera vez
+npm run test:e2e                    # o PW_EXECUTABLE_PATH=/ruta/a/chrome npm run test:e2e
+```
+
 ## Integración continua
 
 ```mermaid
 flowchart LR
     P(["push / PR"]) --> Q["Datos, lint y tipos"]
     P --> T["Tests y cobertura"]
-    P --> B["Build de Next.js"]
+    P --> B["Build y Playwright<br/>servicio mongo:8"]
     P --> C["CodeQL"]
     Q & T & B --> I["Insignia de cobertura<br/>rama badges"]
 ```
 
 - [`ci.yml`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/.github/workflows/ci.yml) valida `data/`, pasa ESLint y TypeScript, ejecuta los tests con cobertura
-  (resumen en la página de cada ejecución y el informe como artefacto) y hace el build. En `main` publica la insignia
+  (resumen en la página de cada ejecución y el informe como artefacto), hace el build y ejecuta los tests de
+  Playwright contra un servicio `mongo:8`. En `main` publica la insignia
   del README en la rama `badges`, que Vercel no despliega.
 - [`codeql.yml`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/.github/workflows/codeql.yml) analiza el TypeScript y los *workflows*.
 - [Dependabot](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/.github/dependabot.yml) propone cada lunes las actualizaciones de npm y de las Actions.

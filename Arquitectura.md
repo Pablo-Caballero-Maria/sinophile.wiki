@@ -39,7 +39,11 @@ flowchart TB
   *Ajustes → Estado de los datos*; un JSON inválido hace fallar el build y Vercel mantiene la versión anterior.
 - **Funciones junto a la base de datos**: `vercel.json` fija la región `cdg1` (París), cerca del clúster de Atlas
   (GCP europe-west1).
-- **La lógica, sin React**: se prueba con Vitest sin navegador.
+- **La lógica, sin React**: se prueba con Vitest sin navegador; el conjunto, con Playwright contra el build.
+- **Telemetría sin cookies**: Vercel Web Analytics (visitas) y Speed Insights (Core Web Vitals de visitas
+  reales) se incluyen solo en el build que hace Vercel (`VERCEL=1`, ver
+  [`vercel-telemetry.tsx`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/components/vercel-telemetry.tsx)),
+  así que ni el desarrollo local ni la CI cargan sus scripts.
 
 ## Despliegue
 
