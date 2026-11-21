@@ -1,0 +1,1 @@
+<sub>sinophile 汉 — [código](https://github.com/Pablo-Caballero-Maria/sinophile) · [licencia MIT](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/LICENSE) · datos de CC-CEDICT (CC BY-SA 4.0) y Make Me a Hanzi · ¿un error en una lección? [avísame](https://github.com/Pablo-Caballero-Maria/sinophile/issues/new?template=error_en_datos.yml)</sub>
