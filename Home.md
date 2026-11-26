@@ -29,12 +29,12 @@ hecha** y **cómo se mantiene**.
 
 | | |
 | --- | --- |
-| Lecciones | **6** (182 palabras) |
+| Lecciones | **7** (205 palabras) |
 | Tipos de ejercicio | **más de 12** (significado, escucha, dictado, pinyin y tonos, emparejar, huecos, traducción con fichas, diálogos, preguntas, escritura guiada y libre, pronunciación…) |
 | Diccionario | **CC-CEDICT**, 108 563 entradas |
 | Destrezas por palabra | **6**: significado, escucha, pinyin, escritura, pronunciación y frases |
 | De la clase a la web | **1-2 min** |
-| Tests | **132** unitarios, de integración y de componentes (Vitest y Testing Library) y **16** de extremo a extremo (Playwright) |
+| Tests | **166** unitarios, de integración y de componentes (Vitest y Testing Library) y **23** de extremo a extremo (Playwright) |
 
 ```mermaid
 mindmap
@@ -57,7 +57,7 @@ mindmap
       XP y niveles
       Rachas y meta diaria
       Logros
-      Tu vocabulario · HSK 1
+      Tu vocabulario · HSK 2 (HSK 3.0)
 ```
 
-Resumen en inglés en mi [portfolio](https://pablo-portfolio-woad.vercel.app/projects/sinophile).
+Resumen en inglés en mi [portfolio](https://pablo-caballero.vercel.app/projects/sinophile).

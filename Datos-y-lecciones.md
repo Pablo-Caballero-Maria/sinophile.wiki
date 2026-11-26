@@ -9,7 +9,8 @@ es una carpeta `data/lección N/`; el número del nombre marca el orden.
 | 4 | 25 |
 | 5 | 27 |
 | 6 | 19 |
-| **Total** | **182** |
+| 7 | 23 |
+| **Total** | **205** |
 
 ## `vocab.json`: las palabras de la clase
 
@@ -92,5 +93,5 @@ sequenceDiagram
 | Fichero | Origen | Para qué |
 | --- | --- | --- |
 | `cedict.json` | `npm run dictionary` (CC-CEDICT, CC BY-SA 4.0) | diccionario y traductor (108 563 entradas) |
-| `hsk1.json` | `npm run hsk` (complete-hsk-vocabulary, MIT) | las 150 palabras del HSK 1 para **Tu vocabulario** |
+| `hsk2.json` | `npm run hsk` ([ofou/hsk](https://github.com/ofou/hsk), MIT) | las 500 palabras del HSK 2 del HSK 3.0 (temario de 2025: 300 del nivel 1 y 200 del nivel 2) para **Tu vocabulario**; cada una con su pinyin, su nivel y su categoría gramatical |
 | `instructions.txt` | a mano | cómo debe escribir Claude el `exercises.json` de una clase |

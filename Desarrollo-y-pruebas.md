@@ -22,11 +22,11 @@ npm run dev                  # http://localhost:3000
 | `npm run format` | Prettier, 110 columnas y las clases de Tailwind ordenadas (`format:check` solo comprueba; `data/` queda fuera) |
 | `npm run validate` | valida todas las carpetas de `data/` |
 | `npm run build` · `npm start` | build de producción y servidor |
-| `npm run dictionary` · `npm run hsk` | regeneran `data/cedict.json` y `data/hsk1.json` |
+| `npm run dictionary` · `npm run hsk` | regeneran `data/cedict.json` y `data/hsk2.json` |
 
 ## Tests
 
-**132 tests** en 16 ficheros, junto al código que prueban:
+**166 tests** en 21 ficheros, junto al código que prueban:
 
 | Fichero | Qué prueba |
 | --- | --- |
@@ -40,8 +40,10 @@ npm run dev                  # http://localhost:3000
 | `src/server/passwords.test.ts` | los hashes de Better Auth y los de antes |
 | `src/sw/requests.test.ts` · `src/lib/settings/theme.test.ts` | qué cachea el *service worker* y el tema |
 | `src/lib/drawing.test.ts` | trazos a SVG, nota de la escritura y búsqueda en el diccionario |
-| `src/lib/hsk.test.ts` · `speech.test.ts` · `silent-audio.test.ts` · `tone-colors.test.ts` | HSK 1, puntuación de la pronunciación, sonidos y modo silencioso, colores por tono |
-| `src/components/UI.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): el control segmentado, el interruptor y la casilla del modo silencioso |
+| `src/lib/hsk.test.ts` · `speech.test.ts` · `silent-audio.test.ts` · `tone-colors.test.ts` | la lista del HSK 2 (HSK 3.0), puntuación de la pronunciación, sonidos y modo silencioso, colores por tono |
+| `src/lib/store.test.tsx` · `src/lib/remote-data.test.ts` | los stores de zustand (cambios locales y cargas, selectores) y lo que se descarga con TanStack Query y se valida con zod |
+| `src/lib/security-headers.test.ts` · `src/server/env.test.ts` | las cabeceras de seguridad y el CSP, y las variables de entorno del servidor |
+| `src/components/UI.test.tsx` · `src/components/exercises/Cards.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): el control segmentado, el interruptor, la casilla del modo silencioso y las tarjetas con cada cara |
 
 La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api`, `src/sw` y `scripts`; las
 páginas y los componentes de React quedan fuera. Los tests se ejecutan en Node; los de componentes piden jsdom con
@@ -49,17 +51,18 @@ páginas y los componentes de React quedan fuera. Los tests se ejecutan en Node;
 
 ## Tests de extremo a extremo
 
-**16 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
+**23 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
 build de producción servido con `next start`, con la API real y MongoDB (`mongodb://127.0.0.1:27017` y la base de
 datos `sinophile_e2e`, o `MONGODB_URI` y `MONGODB_DB`). Cualquier error en la consola del navegador hace fallar el
-test.
+test, y los fixtures convierten cada violación del CSP en un error.
 
 | Fichero | Qué recorre |
 | --- | --- |
-| `inicio.spec.ts` | el inicio como invitado, el resumen del HSK 1 y la navegación |
-| `practicar.spec.ts` | que **cada lección de `data/`** tenga su página con todas sus palabras, el principio de una lección, el modo silencioso y la configuración del examen |
+| `inicio.spec.ts` | el inicio como invitado, el resumen del HSK 2 (300 + 200 palabras) y la navegación |
+| `practicar.spec.ts` | que **cada lección de `data/`** tenga su página con todas sus palabras, el principio de una lección, el modo silencioso, la configuración del examen y la cara de las tarjetas |
 | `diccionario.spec.ts` | búsqueda por español, por pinyin sin tonos y en CC-CEDICT, la ficha de palabra y el traductor |
-| `cuenta.spec.ts` | crear una cuenta, cerrar sesión y volver a entrar, una contraseña incorrecta y que los ajustes se guarden |
+| `cuenta.spec.ts` | crear una cuenta, cerrar sesión y volver a entrar, una contraseña incorrecta, que los ajustes se guarden y que el formulario explique lo que falta sin enviar nada |
+| `seguridad.spec.ts` | las cabeceras de seguridad en páginas, datos y API, y que el CSP bloquee un script de otro sitio |
 | `offline.spec.ts` | abrir sin conexión páginas que no se habían visitado y el botón del tema |
 
 Better Auth recibe en los tests de extremo a extremo un secreto de prueba y sin su límite por IP

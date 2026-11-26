@@ -70,3 +70,25 @@ Variables de entorno en Vercel: `MONGODB_URI` (secreta) y `MONGODB_DB`. Node.js 
   de los ajustes de la cuenta.
 - **Esqueletos de carga**: cada página muestra el suyo mientras carga (`loading.tsx`, y los de cada componente
   mientras llega la cuenta, los ejercicios o el diccionario).
+
+## Estado, datos, formularios y animaciones
+
+| Pieza | Dónde | Para qué |
+| --- | --- | --- |
+| **Zustand** | `src/lib/store.ts` | los stores de ajustes, progreso y cuenta. Distingue un cambio del alumno (`set`, que se sube a su cuenta) de una carga desde el servidor (`load`); los componentes leen con selectores |
+| **TanStack Query** | `src/lib/query.ts` | ejercicios, CC-CEDICT, trazos y traducciones, una descarga por recurso compartida por toda la app (también por Hanzi Writer, fuera de React); las acciones de la cuenta son mutaciones |
+| **React Hook Form** + **Zod** | `src/app/cuenta`, `src/app/diccionario` | los formularios de la cuenta y el traductor, con los esquemas de `src/lib/account/types.ts`, los mismos que usa Better Auth en el servidor |
+| **Zod** | `src/lib/zod.ts` | además, los cuerpos de la API, las variables de entorno (`src/server/env.ts`) y todo lo descargado (ejercicios, diccionario, trazos, respuestas de los traductores). Va sin `eval`, como exige el CSP |
+| **Motion** | `src/lib/motion.ts` | la hoja de corrección tras cada respuesta y los errores de los formularios; ninguna animación si el sistema pide reducir el movimiento |
+
+## Seguridad
+
+- **Cabeceras** (`src/lib/security-headers.ts`, aplicadas en `next.config.ts`): Content Security Policy, HSTS,
+  `nosniff`, `X-Frame-Options` y `frame-ancestors 'none'`, `Referrer-Policy`, `Cross-Origin-Opener-Policy` y
+  `Permissions-Policy` (el micrófono, solo para la propia web). El CSP deja conectar solo con la propia web, el
+  traductor de Google, MyMemory y jsDelivr (trazos que no están en `public/strokes/`), y en las vistas previas,
+  con la barra de Vercel.
+- Los scripts admiten `'unsafe-inline'`: las páginas son estáticas y Next.js pone datos en `<script>` en línea que
+  solo un *nonce* por petición podría autorizar (lo que obligaría a renderizar cada visita en el servidor).
+- **Firewall de Vercel**: mitigación DDoS, una regla que registra las sondas de escáneres (WordPress, `.env`,
+  `.git`…) y *Bot Protection* y *AI Bots* en modo registro. El límite de intentos por IP es el de Better Auth.

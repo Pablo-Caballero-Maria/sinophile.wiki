@@ -35,7 +35,7 @@ stateDiagram-v2
 | Repaso inteligente | lo que toca repasar según la repetición espaciada |
 | Modo infinito | ejercicios sin fin con 3 vidas |
 | Examen | nota de 0 a 10; la escritura de memoria se corrige trazo a trazo |
-| Tarjetas | *flashcards* en ambos sentidos |
+| Tarjetas | *flashcards* que empiezan por la cara que elijas en Practicar: el español (detrás, el hanzi, el pinyin y la pronunciación), el hanzi, el pinyin o el sonido (detrás, el resto), o una mezcla; la de sonido entrena la escucha y no sale en modo silencioso |
 | Escucha · Pronunciación | solo esas destrezas (desaparecen en modo silencioso) |
 
 La sesión es una máquina de estados en [`session.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/exercises/session.ts); el generador
@@ -71,8 +71,10 @@ XP por respuesta, niveles, **racha diaria**, meta diaria, combos, logros, estrel
 deriva de cubos por día y de los estados de cada palabra, lo que permite combinar el progreso de dos dispositivos
 sin perder nada (ver [API y cuentas](API-y-cuentas)).
 
-## Tu vocabulario y el HSK 1
+## Tu vocabulario y el HSK 2
 
-En el inicio, **Tu vocabulario** cuenta las palabras que conoces, cuántas son del HSK 1 y qué parte del HSK 1 dominas
-([`hsk.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/hsk.ts)). Una palabra del HSK 1 cuenta como conocida si está en tus lecciones o dentro de otra
-que conoces: 书 en 本书, 月 en 一月, y 杯 cuenta por 杯子.
+En el inicio, **Tu vocabulario** cuenta las palabras que conoces, cuántas son del **HSK 2 del HSK 3.0** y qué parte de
+sus 500 palabras dominas ([`hsk.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/hsk.ts)): las
+300 del nivel 1 y las 200 del nivel 2 del《HSK 考试大纲》de 2025, que se ven por nivel. Una palabra cuenta como conocida si
+está en tus lecciones o dentro de otra que conoces: 书 en 本书, 月 en 一月, y 杯 cuenta por 杯子. Las que se escriben igual
+pero son palabras distintas (点 clasificador y verbo, 花 «gastar» y «flor», 过 guò y guo) muestran su categoría.
