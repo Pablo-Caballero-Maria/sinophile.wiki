@@ -12,8 +12,8 @@ flowchart TB
         L & E & S --> NB["next build"]
     end
     subgraph Ejecucion["En ejecución"]
-        B["Navegador"] -- "páginas y datos" --> CDN["CDN de Vercel"]
-        B -- "JSON, solo lo que cambia" --> API["src/app/api<br/>funciones (cdg1)"]
+        B["Navegador"] -- "páginas y datos" --> SW["Service worker<br/>(caché sin conexión)"] --> CDN["CDN de Vercel"]
+        B -- "JSON, solo lo que cambia" --> API["src/app/api<br/>Better Auth y progreso<br/>funciones (cdg1)"]
         API --> M[("MongoDB Atlas<br/>europe-west1")]
     end
     NB --> CDN
@@ -26,7 +26,8 @@ flowchart TB
 | Páginas | `src/app/*/page.tsx` | inicio, lección, practicar, sesión, diccionario, palabra, progreso, ajustes y cuenta |
 | Componentes | `src/components/` | presentan la lógica: ejercicios, sesión, hanzi, lienzo de dibujo (un fichero por componente, en PascalCase: `UI.tsx`, `Hanzi.tsx`…) |
 | Lógica | `src/lib/` | TypeScript sin React: repetición espaciada, pinyin, corrección, sesiones, progreso, voz, diccionario |
-| Servidor | `src/server/` | MongoDB, contraseñas y sesiones, operaciones de cuenta |
+| Servidor | `src/server/` | MongoDB con colecciones tipadas, Better Auth (cuentas y sesiones), progreso y ajustes |
+| Sin conexión | `src/sw/` | el *service worker* (Serwist): qué guarda y cómo |
 | API | `src/app/api/` | rutas HTTP que usan `src/server` |
 | Datos | `data/` → `scripts/` | ficheros que escribo yo (y Claude), validados y transformados en el *build* |
 
@@ -55,3 +56,17 @@ flowchart TB
 | `badges` | solo guarda la insignia de cobertura; Vercel no la despliega |
 
 Variables de entorno en Vercel: `MONGODB_URI` (secreta) y `MONGODB_DB`. Node.js 24.x.
+
+## Sin conexión, tema y carga
+
+- Un ***service worker*** construido con [Serwist](https://serwist.pages.dev)
+  ([`src/sw/worker.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/sw/worker.ts), servido en
+  `/serwist/sw.js`) precachea al instalarse el build, las lecciones, los ejercicios y los trazos, y descarga todas las
+  páginas: tras la primera visita la app abre y se practica **sin conexión**. Las páginas van primero a la red (con
+  conexión siempre se ve la última versión), la API nunca se cachea (el modo invitado funciona sin red y los cambios de
+  una cuenta esperan a la conexión) y CC-CEDICT, de 7 MB, se guarda tras su primer uso. Lo que no esté guardado
+  muestra `/~offline`.
+- **Tema** claro por defecto (ya no sigue al sistema) u oscuro, con el botón de la barra superior o en Ajustes; es uno
+  de los ajustes de la cuenta.
+- **Esqueletos de carga**: cada página muestra el suyo mientras carga (`loading.tsx`, y los de cada componente
+  mientras llega la cuenta, los ejercicios o el diccionario).

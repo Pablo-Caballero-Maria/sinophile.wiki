@@ -26,7 +26,7 @@ npm run dev                  # http://localhost:3000
 
 ## Tests
 
-**118 tests** en 13 ficheros, junto al código que prueban:
+**132 tests** en 16 ficheros, junto al código que prueban:
 
 | Fichero | Qué prueba |
 | --- | --- |
@@ -36,18 +36,20 @@ npm run dev                  # http://localhost:3000
 | `src/lib/exercises/exercises.test.ts` | generación de sesiones, modo silencioso, escritura, corrección y máquina de estados |
 | `src/lib/progress/progress.test.ts` | progreso desde JSON no fiable, práctica sin nota y guardados parciales |
 | `src/lib/account/account.test.ts` | credenciales, ajustes y guardado en segundo plano |
-| `src/server/api.test.ts` | **la API de cuentas contra un MongoDB en memoria** (mongodb-memory-server) |
+| `src/server/api.test.ts` | **Better Auth y la API contra un MongoDB en memoria** (mongodb-memory-server): registro, entrada, salida, bloqueo, borrar la cuenta y la migración de las cuentas de antes |
+| `src/server/passwords.test.ts` | los hashes de Better Auth y los de antes |
+| `src/sw/requests.test.ts` · `src/lib/settings/theme.test.ts` | qué cachea el *service worker* y el tema |
 | `src/lib/drawing.test.ts` | trazos a SVG, nota de la escritura y búsqueda en el diccionario |
 | `src/lib/hsk.test.ts` · `speech.test.ts` · `silent-audio.test.ts` · `tone-colors.test.ts` | HSK 1, puntuación de la pronunciación, sonidos y modo silencioso, colores por tono |
 | `src/components/UI.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): el control segmentado, el interruptor y la casilla del modo silencioso |
 
-La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api` y `scripts`; las
+La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api`, `src/sw` y `scripts`; las
 páginas y los componentes de React quedan fuera. Los tests se ejecutan en Node; los de componentes piden jsdom con
 `// @vitest-environment jsdom` (`vitest.setup.ts` carga los *matchers* de jest-dom y limpia la página tras cada test).
 
 ## Tests de extremo a extremo
 
-**14 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
+**16 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
 build de producción servido con `next start`, con la API real y MongoDB (`mongodb://127.0.0.1:27017` y la base de
 datos `sinophile_e2e`, o `MONGODB_URI` y `MONGODB_DB`). Cualquier error en la consola del navegador hace fallar el
 test.
@@ -58,6 +60,10 @@ test.
 | `practicar.spec.ts` | que **cada lección de `data/`** tenga su página con todas sus palabras, el principio de una lección, el modo silencioso y la configuración del examen |
 | `diccionario.spec.ts` | búsqueda por español, por pinyin sin tonos y en CC-CEDICT, la ficha de palabra y el traductor |
 | `cuenta.spec.ts` | crear una cuenta, cerrar sesión y volver a entrar, una contraseña incorrecta y que los ajustes se guarden |
+| `offline.spec.ts` | abrir sin conexión páginas que no se habían visitado y el botón del tema |
+
+Better Auth recibe en los tests de extremo a extremo un secreto de prueba y sin su límite por IP
+(`AUTH_RATE_LIMIT=off`): todos los navegadores de los tests salen de la misma IP.
 
 ```bash
 npm run build

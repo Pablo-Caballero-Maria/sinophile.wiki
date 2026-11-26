@@ -55,3 +55,20 @@ Sí: es MIT. Haz un *fork*, sustituye `data/lección N/` por tus clases, crea un
 en Vercel con `MONGODB_URI` y `MONGODB_DB`.
 
 </details>
+
+<details>
+<summary><b>¿Funciona sin conexión?</b></summary>
+
+Sí, tras abrirla una vez con conexión: el *service worker* guarda la app, las lecciones y los trazos. Sin conexión se
+practica como invitado o con la cuenta abierta (los cambios se suben al volver la conexión); el diccionario general
+solo si ya se había usado.
+
+</details>
+
+<details>
+<summary><b>Entré antes de la versión 1.2 y me pide entrar otra vez</b></summary>
+
+Las cuentas pasaron a Better Auth: tu cuenta, tu contraseña y tu progreso siguen, pero las sesiones abiertas no se
+podían pasar. Entra una vez con tu usuario y contraseña.
+
+</details>

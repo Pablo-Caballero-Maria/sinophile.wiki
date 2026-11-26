@@ -21,7 +21,7 @@ hecha** y **cómo se mantiene**.
 | 🏗️ | [Arquitectura](Arquitectura) | páginas estáticas, API, datos generados, despliegue en Vercel |
 | 🗂️ | [Datos y lecciones](Datos-y-lecciones) | formato de `vocab.json` y `exercises.json`, validación, cómo añadir una clase |
 | 🧠 | [Aprendizaje y ejercicios](Aprendizaje-y-ejercicios) | repetición espaciada, sesiones, corrección, escritura y voz |
-| 🔐 | [API y cuentas](API-y-cuentas) | rutas, contraseñas, sesiones y sincronización del progreso |
+| 🔐 | [API y cuentas](API-y-cuentas) | Better Auth, rutas, contraseñas, sesiones y sincronización del progreso |
 | 🛠️ | [Desarrollo y pruebas](Desarrollo-y-pruebas) | entorno local, tests, cobertura, CI y versiones |
 | ❓ | [Preguntas frecuentes](Preguntas-frecuentes) | dudas habituales |
 
@@ -34,7 +34,7 @@ hecha** y **cómo se mantiene**.
 | Diccionario | **CC-CEDICT**, 108 563 entradas |
 | Destrezas por palabra | **6**: significado, escucha, pinyin, escritura, pronunciación y frases |
 | De la clase a la web | **1-2 min** |
-| Tests | **118** unitarios, de integración y de componentes (Vitest y Testing Library) y **14** de extremo a extremo (Playwright) |
+| Tests | **132** unitarios, de integración y de componentes (Vitest y Testing Library) y **16** de extremo a extremo (Playwright) |
 
 ```mermaid
 mindmap
