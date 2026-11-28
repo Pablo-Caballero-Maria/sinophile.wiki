@@ -20,7 +20,7 @@ hecha** y **cómo se mantiene**.
 | :---: | --- | --- |
 | 🏗️ | [Arquitectura](Arquitectura) | páginas estáticas, API, datos generados, despliegue en Vercel |
 | 🗂️ | [Datos y lecciones](Datos-y-lecciones) | formato de `vocab.json` y `exercises.json`, validación, cómo añadir una clase |
-| 🧠 | [Aprendizaje y ejercicios](Aprendizaje-y-ejercicios) | repetición espaciada, sesiones, corrección, escritura y voz |
+| 🧠 | [Aprendizaje y ejercicios](Aprendizaje-y-ejercicios) | la práctica: combinaciones, azar, sesión, corrección, escritura y voz |
 | 🔐 | [API y cuentas](API-y-cuentas) | Better Auth, rutas, contraseñas, sesiones y sincronización del progreso |
 | 🛠️ | [Desarrollo y pruebas](Desarrollo-y-pruebas) | entorno local, tests, cobertura, CI y versiones |
 | ❓ | [Preguntas frecuentes](Preguntas-frecuentes) | dudas habituales |
@@ -30,7 +30,8 @@ hecha** y **cómo se mantiene**.
 | | |
 | --- | --- |
 | Lecciones | **7** (205 palabras) |
-| Tipos de ejercicio | **más de 12** (significado, escucha, dictado, pinyin y tonos, emparejar, huecos, traducción con fichas, diálogos, preguntas, escritura guiada y libre, pronunciación…) |
+| Modos de práctica | **1**, infinito y sin vidas, con una pantalla para elegir qué entra |
+| Tipos de ejercicio | **53** combinaciones de lo que ves (hanzi, pinyin, significado, sonido), lo que respondes y cómo |
 | Diccionario | **CC-CEDICT**, 108 563 entradas |
 | Destrezas por palabra | **6**: significado, escucha, pinyin, escritura, pronunciación y frases |
 | De la clase a la web | **1-2 min** |
@@ -39,24 +40,18 @@ hecha** y **cómo se mantiene**.
 ```mermaid
 mindmap
   root((sinophile))
-    Aprender
-      Lecciones
-      Repetición espaciada
-      Exámenes 0-10
-      Modo infinito
     Practicar
-      Escucha y dictado
+      Un solo modo, al azar y sin fin
+      Leer y escribir hanzi
+      Escuchar y hablar
+      Traducir frases
       Pinyin y tonos
-      Escritura de hanzi
-      Pronunciación
     Consultar
       Diccionario CC-CEDICT
       Traductor
       Ficha de palabra
-    Motivación
-      XP y niveles
-      Rachas y meta diaria
-      Logros
+    Seguir lo practicado
+      Estadísticas por día, destreza y lección
       Tu vocabulario · HSK 2 (HSK 3.0)
 ```
 

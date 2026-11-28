@@ -23,9 +23,10 @@ flowchart TB
 
 | Capa | Dónde | Qué hace |
 | --- | --- | --- |
-| Páginas | `src/app/*/page.tsx` | inicio, lección, practicar, sesión, diccionario, palabra, progreso, ajustes y cuenta |
+| Páginas | `src/app/*/page.tsx` | inicio, practicar (la pantalla de práctica), sesión, lección, diccionario, palabra, progreso, ajustes y cuenta |
 | Componentes | `src/components/` | presentan la lógica: ejercicios, sesión, hanzi, lienzo de dibujo (un fichero por componente, en PascalCase: `UI.tsx`, `Hanzi.tsx`…) |
-| Lógica | `src/lib/` | TypeScript sin React: repetición espaciada, pinyin, corrección, sesiones, progreso, voz, diccionario |
+| Lógica | `src/lib/` | TypeScript sin React: el catálogo de ejercicios y su generación al azar, pinyin, corrección, sesión, estadísticas, voz, diccionario |
+| Segundo plano | `src/worker/` | el Web Worker de los datos (Comlink): CC-CEDICT, ejercicios y frases |
 | Servidor | `src/server/` | MongoDB con colecciones tipadas, Better Auth (cuentas y sesiones), progreso y ajustes |
 | Sin conexión | `src/sw/` | el *service worker* (Serwist): qué guarda y cómo |
 | API | `src/app/api/` | rutas HTTP que usan `src/server` |
@@ -71,12 +72,39 @@ Variables de entorno en Vercel: `MONGODB_URI` (secreta) y `MONGODB_DB`. Node.js 
 - **Esqueletos de carga**: cada página muestra el suyo mientras carga (`loading.tsx`, y los de cada componente
   mientras llega la cuenta, los ejercicios o el diccionario).
 
+## El Web Worker de los datos
+
+Lo pesado no se hace en el hilo de la página. Un **Web Worker** ([`src/worker/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/src/worker))
+descarga CC-CEDICT (7 MB, 108 563 entradas), lo valida con zod, lo indexa (pinyin canónico, glosas normalizadas, un
+índice por entrada) y busca en él a cada tecla; parte en palabras las frases del traductor; y descarga y valida los
+ejercicios y las frases de todas las lecciones. [Comlink](https://github.com/GoogleChromeLabs/comlink) hace que la
+página llame a esas funciones como si fueran suyas y reciba promesas, y TanStack Query guarda cada respuesta
+(`src/lib/data/remote.ts`, `src/lib/use-dictionary.ts`).
+
+```mermaid
+sequenceDiagram
+    participant P as Página (React)
+    participant Q as TanStack Query
+    participant W as Web Worker
+    participant SW as Service worker
+    P->>Q: useDictionarySearch("电脑")
+    Q->>W: searchDictionary("电脑") (Comlink)
+    W->>SW: fetch /data/cedict.json (la primera vez)
+    SW-->>W: CC-CEDICT
+    W-->>Q: entradas
+    Q-->>P: resultados
+```
+
+El worker se crea la primera vez que hace falta y dura toda la visita. Los tests lo prueban sin navegador: un
+`MessageChannel` hace de hilo del worker. El *service worker* sirve su script con la URL con la que se pide, porque
+Turbopack lleva en ella (`#params=…`) la configuración del worker.
+
 ## Estado, datos, formularios y animaciones
 
 | Pieza | Dónde | Para qué |
 | --- | --- | --- |
 | **Zustand** | `src/lib/store.ts` | los stores de ajustes, progreso y cuenta. Distingue un cambio del alumno (`set`, que se sube a su cuenta) de una carga desde el servidor (`load`); los componentes leen con selectores |
-| **TanStack Query** | `src/lib/query.ts` | ejercicios, CC-CEDICT, trazos y traducciones, una descarga por recurso compartida por toda la app (también por Hanzi Writer, fuera de React); las acciones de la cuenta son mutaciones |
+| **TanStack Query** | `src/lib/query.ts` | ejercicios, frases y CC-CEDICT (que contesta el Web Worker), trazos y traducciones, una vez por recurso y compartidos por toda la app (también por Hanzi Writer, fuera de React); las acciones de la cuenta son mutaciones |
 | **React Hook Form** + **Zod** | `src/app/cuenta`, `src/app/diccionario` | los formularios de la cuenta y el traductor, con los esquemas de `src/lib/account/types.ts`, los mismos que usa Better Auth en el servidor |
 | **Zod** | `src/lib/zod.ts` | además, los cuerpos de la API, las variables de entorno (`src/server/env.ts`) y todo lo descargado (ejercicios, diccionario, trazos, respuestas de los traductores). Va sin `eval`, como exige el CSP |
 | **Motion** | `src/lib/motion.ts` | la hoja de corrección tras cada respuesta y los errores de los formularios; ninguna animación si el sistema pide reducir el movimiento |

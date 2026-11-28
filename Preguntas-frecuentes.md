@@ -1,4 +1,21 @@
 <details>
+<summary><b>¿Cómo elijo qué practicar?</b></summary>
+
+En **Practicar**: las lecciones, palabras o frases, lo que ves (hanzi, pinyin, significado o sonido), lo que respondes y
+cómo. Debajo salen los tipos de ejercicio que entran, para quitar los que no quieras. Se guarda con tu cuenta, y
+**Empezar** en Inicio arranca con lo último elegido.
+
+</details>
+
+<details>
+<summary><b>¿Por qué no hay repetición espaciada ni puntos?</b></summary>
+
+Porque la práctica es al azar: cada ejercicio es de un tipo y de una palabra o frase cualesquiera de las elegidas, todos
+igual de probables. Progreso muestra estadísticas (respuestas, aciertos, tiempo, actividad) sin puntos, rachas ni logros.
+
+</details>
+
+<details>
 <summary><b>¿Necesito una cuenta?</b></summary>
 
 No. El modo invitado permite usarlo todo; solo que al cerrar la app el progreso se pierde. Al crear una cuenta (o
@@ -34,8 +51,8 @@ silencioso** no está marcado.
 <details>
 <summary><b>¿Funciona en iPad con Apple Pencil?</b></summary>
 
-Sí: la escritura libre está pensada para eso. Ves la palabra en español, la dibujas en un lienzo en blanco y se revela
-el hanzi para que compares.
+Sí: la escritura de memoria está pensada para eso. Ves la palabra en español o su pinyin (o la oyes), la dibujas en un
+lienzo en blanco y se corrige trazo a trazo, o, si eliges la que no se corrige, se revela el hanzi para que compares.
 
 </details>
 

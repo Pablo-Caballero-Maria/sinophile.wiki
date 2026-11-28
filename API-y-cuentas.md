@@ -81,7 +81,7 @@ actualizaciones y lo que se lee.
 | `account` | cuenta | (Better Auth) el hash de la contraseña |
 | `session` | sesión | (Better Auth) token, cuenta, IP, navegador y caducidad |
 | `rateLimit` | IP y ruta | (Better Auth) intentos recientes |
-| `progress` | cuenta | XP por día, estados de repetición espaciada, lecciones, exámenes y logros |
+| `progress` | cuenta | respuestas, aciertos y tiempo por día, y respuestas y aciertos de cada palabra × destreza |
 
 ## Sincronización del progreso
 
@@ -90,8 +90,12 @@ actualizaciones y lo que se lee.
   ([`saver.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/account/saver.ts)).
 - Solo viaja **lo que ha cambiado** (`diffProgress`).
 - El servidor **combina** con lo guardado ([`mergeProgress`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/progress/model.ts)): máximo por día para
-  XP, respuestas y tiempo, y el estado más reciente de cada palabra × destreza. Lo hecho en otro dispositivo nunca se
-  pierde.
+  respuestas, aciertos y tiempo, y la cuenta más reciente de cada palabra × destreza. Lo hecho en otro dispositivo nunca
+  se pierde.
+- Del progreso de las versiones anteriores a la práctica al azar (con XP, logros, récords, exámenes y cajas de
+  Leitner) se conservan las respuestas y los aciertos; lo demás se descarta la próxima vez que se guarda.
+- Los **ajustes** viajan igual (`PUT /api/settings`), validados con zod; entre ellos, lo elegido en la pantalla de
+  práctica.
 - **Ajustes → Copia de seguridad** exporta e importa `progress.json`.
 
 ## Configuración
