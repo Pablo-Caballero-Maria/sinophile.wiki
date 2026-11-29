@@ -26,7 +26,7 @@ npm run dev                  # http://localhost:3000
 
 ## Tests
 
-**256 tests** en 26 ficheros, junto al código que prueban:
+**265 tests** en 27 ficheros, junto al código que prueban:
 
 | Fichero | Qué prueba |
 | --- | --- |
@@ -44,22 +44,22 @@ npm run dev                  # http://localhost:3000
 | `src/lib/hsk.test.ts` · `speech.test.ts` · `silent-audio.test.ts` · `tone-colors.test.ts` | la lista del HSK 2 (HSK 3.0), puntuación de la pronunciación, sonidos y modo silencioso, colores por tono |
 | `src/lib/store.test.tsx` · `src/lib/remote-data.test.ts` | los stores de zustand (cambios locales y cargas, selectores) y lo que se descarga y se valida con zod |
 | `src/lib/security-headers.test.ts` · `src/server/env.test.ts` | las cabeceras de seguridad y el CSP, y las variables de entorno del servidor |
-| `src/components/UI.test.tsx` · `src/components/exercises/Cards.test.tsx` · `src/components/practice/Practice.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): el control segmentado, el interruptor, la casilla del modo silencioso, las tarjetas con cada cara, la pantalla de práctica (lo que entra, lo que se guarda, la lección de partida) y una sesión entera hasta su resumen |
+| `src/components/layout/Shell.test.tsx` · `src/components/ui/UI.test.tsx` · `src/components/exercises/Cards.test.tsx` · `src/components/practice/Practice.test.tsx` | **componentes con Testing Library** (jsdom, `user-event`, `jest-dom`): las tres secciones de la navegación y el engranaje de los ajustes, el control segmentado, el interruptor, la casilla del modo silencioso, las tarjetas con cada cara, la pantalla de práctica (lo que entra, lo que se guarda, la lección de partida) y una sesión entera hasta su resumen |
 
-La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/server`, `src/app/api`, `src/sw` y `scripts`; las
+La cobertura se mide con `@vitest/coverage-v8` sobre `src/lib`, `src/hooks`, `src/server`, `src/app/api`, `src/sw`, `src/worker` y `scripts`; las
 páginas y los componentes de React quedan fuera. Los tests se ejecutan en Node; los de componentes piden jsdom con
 `// @vitest-environment jsdom` (`vitest.setup.ts` carga los *matchers* de jest-dom y limpia la página tras cada test).
 
 ## Tests de extremo a extremo
 
-**24 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
+**25 tests de Playwright** en [`e2e/`](https://github.com/Pablo-Caballero-Maria/sinophile/tree/main/e2e) contra el
 build de producción servido con `next start`, con la API real y MongoDB (`mongodb://127.0.0.1:27017` y la base de
 datos `sinophile_e2e`, o `MONGODB_URI` y `MONGODB_DB`). Cualquier error en la consola del navegador hace fallar el
 test, y los fixtures convierten cada violación del CSP en un error.
 
 | Fichero | Qué recorre |
 | --- | --- |
-| `inicio.spec.ts` | el inicio como invitado, su único modo de práctica (sin puntos, rachas ni logros), el resumen del HSK 2 (300 + 200 palabras) y la navegación |
+| `inicio.spec.ts` | el inicio como invitado, su único modo de práctica (sin puntos, rachas ni logros), el resumen del HSK 2 (300 + 200 palabras) y la navegación (tres secciones, en el ordenador y en el móvil, y el engranaje de los ajustes) |
 | `practicar.spec.ts` | que **cada lección de `data/`** tenga su página con todas sus palabras, que lleve a la pantalla de práctica, que la sesión dé solo lo elegido y sin fin, el modo silencioso y la escritura de memoria corregida |
 | `diccionario.spec.ts` | búsqueda por español, por pinyin sin tonos y en CC-CEDICT, la ficha de palabra y el traductor |
 | `cuenta.spec.ts` | crear una cuenta, cerrar sesión y volver a entrar, una contraseña incorrecta, que los ajustes (también lo elegido para practicar) se guarden y que el formulario explique lo que falta sin enviar nada |

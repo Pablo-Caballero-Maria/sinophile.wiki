@@ -35,7 +35,7 @@ hecha** y **cómo se mantiene**.
 | Diccionario | **CC-CEDICT**, 108 563 entradas |
 | Destrezas por palabra | **6**: significado, escucha, pinyin, escritura, pronunciación y frases |
 | De la clase a la web | **1-2 min** |
-| Tests | **166** unitarios, de integración y de componentes (Vitest y Testing Library) y **23** de extremo a extremo (Playwright) |
+| Tests | **265** unitarios, de integración y de componentes (Vitest y Testing Library) y **25** de extremo a extremo (Playwright) |
 
 ```mermaid
 mindmap

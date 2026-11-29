@@ -24,7 +24,8 @@ flowchart TB
 | Capa | Dónde | Qué hace |
 | --- | --- | --- |
 | Páginas | `src/app/*/page.tsx` | inicio, practicar (la pantalla de práctica), sesión, lección, diccionario, palabra, progreso, ajustes y cuenta |
-| Componentes | `src/components/` | presentan la lógica: ejercicios, sesión, hanzi, lienzo de dibujo (un fichero por componente, en PascalCase: `UI.tsx`, `Hanzi.tsx`…) |
+| Componentes | `src/components/` | presentan la lógica, por área: `layout/` (barras y proveedores), `ui/`, `hanzi/` (caracteres y lienzo de dibujo), `home/`, `settings/`, `practice/`, `exercises/`, `session/` (un fichero por componente, en PascalCase: `UI.tsx`, `Hanzi.tsx`…) |
+| Hooks | `src/hooks/` | hooks de React propios: `useDictionary.ts` (CC-CEDICT a través del worker) |
 | Lógica | `src/lib/` | TypeScript sin React: el catálogo de ejercicios y su generación al azar, pinyin, corrección, sesión, estadísticas, voz, diccionario |
 | Segundo plano | `src/worker/` | el Web Worker de los datos (Comlink): CC-CEDICT, ejercicios y frases |
 | Servidor | `src/server/` | MongoDB con colecciones tipadas, Better Auth (cuentas y sesiones), progreso y ajustes |
@@ -45,7 +46,7 @@ flowchart TB
   conjunto, con Playwright contra el build.
 - **Telemetría sin cookies**: Vercel Web Analytics (visitas) y Speed Insights (Core Web Vitals de visitas
   reales) se incluyen solo en el build que hace Vercel (`VERCEL=1`, ver
-  [`VercelTelemetry.tsx`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/components/VercelTelemetry.tsx)),
+  [`VercelTelemetry.tsx`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/components/layout/VercelTelemetry.tsx)),
   así que ni el desarrollo local ni la CI cargan sus scripts.
 
 ## Despliegue
@@ -79,7 +80,7 @@ descarga CC-CEDICT (7 MB, 108 563 entradas), lo valida con zod, lo indexa (pinyi
 índice por entrada) y busca en él a cada tecla; parte en palabras las frases del traductor; y descarga y valida los
 ejercicios y las frases de todas las lecciones. [Comlink](https://github.com/GoogleChromeLabs/comlink) hace que la
 página llame a esas funciones como si fueran suyas y reciba promesas, y TanStack Query guarda cada respuesta
-(`src/lib/data/remote.ts`, `src/lib/use-dictionary.ts`).
+(`src/lib/data/remote.ts`, `src/hooks/useDictionary.ts`).
 
 ```mermaid
 sequenceDiagram

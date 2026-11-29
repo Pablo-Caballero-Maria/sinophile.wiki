@@ -1,7 +1,7 @@
 <details>
 <summary><b>¿Cómo elijo qué practicar?</b></summary>
 
-En **Practicar**: las lecciones, palabras o frases, lo que ves (hanzi, pinyin, significado o sonido), lo que respondes y
+En Inicio, **Elegir los ejercicios** (o el botón de una lección o de una palabra): las lecciones, palabras o frases, lo que ves (hanzi, pinyin, significado o sonido), lo que respondes y
 cómo. Debajo salen los tipos de ejercicio que entran, para quitar los que no quieras. Se guarda con tu cuenta, y
 **Empezar** en Inicio arranca con lo último elegido.
 

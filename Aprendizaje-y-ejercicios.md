@@ -18,7 +18,7 @@ flowchart LR
 
 ## La pantalla de práctica
 
-`/practicar` (la pestaña **Practicar**, el botón de cada lección y el de cada palabra) decide qué entra antes de
+`/practicar` (**Elegir los ejercicios** en Inicio, el botón de cada lección y el de cada palabra) decide qué entra antes de
 empezar ([`config.ts`](https://github.com/Pablo-Caballero-Maria/sinophile/blob/main/src/lib/exercises/config.ts)). Lo
 elegido se guarda con los ajustes de la cuenta y viaja en la URL de la sesión (`/sesion?l=3&ves=pinyin&…`: solo lo que
 cambia respecto a lo de por defecto).
